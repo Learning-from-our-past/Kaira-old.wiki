@@ -114,3 +114,5 @@ Rest of the attributes can be specified freely and have no special meaning by de
 
 ### 4. Writing extractors and adding them to the `extractionPipeline.py`
 While extractor classes are described more in detail [in their own wiki page](https://github.com/Tumetsu/finnish-matrikel-extractor/wiki/Extractors-documentation), here is a short guide how to add and use them.
+
+1. First the tedious part. Open `extractionPipeline.py` in your module and make sure that the imports to your extractors point to your new module and not into earlier one(where you copied the files). Do the same with other files such as csv importers and extractor classes etc.
