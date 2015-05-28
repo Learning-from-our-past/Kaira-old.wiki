@@ -14,6 +14,8 @@ Each book series has their relevant code in a Python module located in _books/_ 
 
 As of now it is most likely easiest to just copy the "farmers" (Suomen Pienviljelijät) module and its contents to create a new module in _books/_ folder.
 
+***
+
 ### 2. Wiring the new module to GUI
 After you have created/copied the new module we should connect it to the GUI tool first.
 Open _route_gui.py_ file in main directory.
@@ -49,6 +51,8 @@ if extractor == Router.BOOKSERIES["KARELIANS"]:
 ```
 
 While that took some code, your new bookserie module should be now wired to GUI. If you go to GUI and open the import dialog, it should list a new radiobutton for your module. Also, now if you open xml-file with `<DATA bookseries="Suuret maatilat">` the GUI will automatically use the new module for processing.
+
+***
 
 ### 3. Implementing the OCR to XML conversion ("chunking")
 Before the software can do actual data extraction from the OCR text, the text has to be transformed into simple xml-format. This process generates a xml-file with `<PERSON>` entries which each should ahve the text for one person. Usually this process is done on either .txt file or .html file. You can read more about the process in [Overview of the Extraction Process wikipage](https://github.com/Tumetsu/finnish-matrikel-extractor/wiki/Overview-on-the-extraction-process)
@@ -105,6 +109,8 @@ This attribute should go into `<PERSON>` tag. If specified, the content of the a
 
 #### `approximated_page` and others - optional
 Rest of the attributes can be specified freely and have no special meaning by default. Usually some metadata is easier to pick from the document during this stage, such as approximated page-number. It is up to you what to extract during this stage.
+
+***
 
 ### 4. Writing extractors and adding them to the `extractionPipeline.py`
 While extractor classes are described more in detail [in their own wiki page](https://github.com/Tumetsu/finnish-matrikel-extractor/wiki/Extractors-documentation), here is a short guide how to add and use them.
