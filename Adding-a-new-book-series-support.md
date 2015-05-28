@@ -91,7 +91,9 @@ Parikkalassa, Kannaksella sekä Venäjän puolella.</PERSON>
 </DATA>
 ```
 
-This sample was from _Siirtokarjalaisten tie_ series which was scanned and read with [ABBYY Finereader](http://www.abbyy.com/finereader/) and saved into html-page. `books/karelians/chunktextfile.py` then generated the xml from html-file. You can inspect the karelian and farmer modules to have example of the html-chunker and soldiers module to see an example of txt-chunker. Remember that the actual chunking code implementation is irrelevant, as long as result is proper xml!
+This sample was from _Siirtokarjalaisten tie_ series which was scanned and read with [ABBYY Finereader](http://www.abbyy.com/finereader/) and saved into html-page. `books/karelians/chunktextfile.py` then generated the xml from html-file. You can inspect the karelian and farmer modules to have example of the html-chunker and soldiers module to see an example of txt-chunker. 
+
+Remember that the actual chunking code implementation is irrelevant, as long as result is proper xml! After you have finished the chunker, you can test from GUI by selecting Import menu and selecting your module from radiobutton menu.
 
 #### Xml-attributes
 #### `bookseries` - required
@@ -104,3 +106,5 @@ This attribute should go into `<PERSON>` tag. If specified, the content of the a
 #### `approximated_page` and others - optional
 Rest of the attributes can be specified freely and have no special meaning by default. Usually some metadata is easier to pick from the document during this stage, such as approximated page-number. It is up to you what to extract during this stage.
 
+### 4. Writing extractors and adding them to the `extractionPipeline.py`
+While extractor classes are described more in detail [in their own wiki page](https://github.com/Tumetsu/finnish-matrikel-extractor/wiki/Extractors-documentation), here is a short guide how to add and use them.
