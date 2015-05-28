@@ -1,0 +1,1 @@
+Here will be general description about how the software works and how it is used (with developer point of view)
