@@ -51,3 +51,42 @@ if extractor == Router.BOOKSERIES["KARELIANS"]:
 While that took some code, your new bookserie module should be now wired to GUI. If you go to GUI and open the import dialog, it should list a new radiobutton for your module. Also, now if you open xml-file with `<DATA bookseries="Suuret maatilat">` the GUI will automatically use the new module for processing.
 
 ### 3. Implementing the OCR to XML conversion ("chunking")
+Before the software can do actual data extraction from the OCR text, the text has to be transformed into simple xml-format. This process generates a xml-file with `<PERSON>` entries which each should ahve the text for one person. Usually this process is done on either .txt file or .html file. You can read more about the process in [Overview of the Extraction Process wikipage](https://github.com/Tumetsu/finnish-matrikel-extractor/wiki/Overview-on-the-extraction-process)
+
+Since every book series has usually slightly different formatting you usually have to write your own "chunker". Your chunker implementation should go into `chunktextfile.py` file. The implementation is up to you and the book series, but you should provide the functions described in `interface/chunktextinterface.py`. The function should return string of the resulting xml-document. Below is a sample of a proper xml-document:
+
+```xml
+<DATA bookseries="Siirtokarjalaisten tie">
+<PERSON name="ESIMERKKI, ERKKI" approximated_page="1067-1069" img_path="images/ErkkiEsimerkki.jpg"> maalari, 
+synt. xx. x. -xx Impilahdella. Puol. Aili Maria o.s. Mallikappale, rouva, synt. xx. xx.-xx Sortavalassa. 
+Avioit. -xx. Lapset: Aila -xx Varpaisjärvi, Pentti -xx, Erkki -xx, Hannu -xx, Ee-va-Liisa -xx, Arja -xx. 
+Syntyneet Toholammilla. Asuinp. Karjalassa:    Impilahti. Tarposenniemi-xx, Harlu, kk. xx—xx. 
+Muut asuinp.: Varpaisjärvi. Varpaslahti -xx, Toholampi. Oravala xx—xx, Toholampi, Maunu xx—, 
+Mujuset asuvat omakotitalossa, jonka isäntä on itse rakentanut. Perheellä on kesämökki Ullavan rannalla. 
+Erkki Esimerkki toimi aikaisemmin kirvesmiehenä ja Metsähallituksen palveluksessa työnjohtajana. 
+Hän on tykkimies ja palvellut talvisodassa RakP 4:ssä ja jatkosodassa KoKolan Päävartiossa, 
+HTK:ssa ja JärjK 1:ssä. Mujuselle on myönnetty Talvi- ja Jatkosodan muistomitalit. 
+Esimerkki kuuluu Maalarien liittoon aikaisemmin hän on kuulunut myös Uitto- ja 
+sekatyömiesliittoon. Hän harrastaa metsästystä ja kalastusta. 
+Rouva Esimerkki on Toholammin naisosaston jäsen. Hän harrastaa käsitöitä ja kalastusta.</PERSON>
+
+<PERSON name="MEIKÄLÄINEN, MATTI" approximated_page="1070-1072">kirjaltaja, synt. x. x. -xx Koivistolla. 
+Puol. Laila Anneli o.s. Mallikainen, puhelinvälittäjä, synt. xx.x. -xx Turussa. Avioit. -xx. 
+Lapset: Tapio Juhani -xx Turku, Matti Kalervo -xx Turku, Olli Pekka -xx Turku. 
+Asuinp. Karjalassa: Koivisto, Maks-lahti, Johannes, Vanha-Metsäkylä, Johannes, Uusi-Metsäkylä, Jääski, 
+Kivioja, Enso. Johannes, Riionsaari. Muut asuinp.: Koski, Knaapila, Paimio, Siililä, Raisio, 
+Kuusisto, Piispanristi, Poik-luoma, Turku xx—. Meikäläiset ovat asuneet vuodesta -xx alkaen 
+omassa osakehuoneistossaan. Herra on v. -xx valmistunut kirjaltajaksi. Harrastuksena hänellä on 
+lukeminen ja erikoisesti ruoan valmistus. Iltaisin Meikäläinen opiskelee Turun Työväenopistossa 
+venäjän kieltä. Rouvan vapaa-aika kuluu käsitöiden parissa. Hän on virkannut mm. muovista 
+kauniita mattoja. Kukkien hoito on myös mieluista puuhaa.</PERSON>
+
+<PERSON name="KEKKONEN, URHO KALEVA" approximated_page="1102-1104">maanviljelijä, synt. x. xx. -xx 
+Kuolemanjärvellä. Asuinp. Karjalassa:    Kuolemanjärvi, Huumola-xx, xx—xx. Muut asuinp.: Koijärvi xx-xx,
+Kankaanpää xx—xx, Sauvo. Piikkiö xx-xx, Maaria, Paattinen. Urho Kekkonen harjoittaa 
+maanviljelystä tilallaan, jonka kokonais pinta-ala on n. xx ha. Rakennus, jossa hän asuu, valmistui v. -xx. 
+Hän on ollut mukana talvisodassa sotamiehenä ja palvellut silloin ErP 7:ssä sekä jatkosodassa JR 7:ssä, 
+lsK:ssa sekä Turun VartioK:ssa. Sodan aikana hän oli mukana seuraavissa taistelupaikoissa: 
+Parikkalassa, Kannaksella sekä Venäjän puolella.</PERSON>
+</DATA>
+```
