@@ -1,3 +1,3 @@
-Welcome to the finnish-matrikel-extractor wiki!
+Welcome to the Kaira wiki!
 
 Developer related documentation is going to be written here. 
