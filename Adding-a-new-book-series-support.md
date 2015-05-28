@@ -90,3 +90,17 @@ lsK:ssa sekä Turun VartioK:ssa. Sodan aikana hän oli mukana seuraavissa taist
 Parikkalassa, Kannaksella sekä Venäjän puolella.</PERSON>
 </DATA>
 ```
+
+This sample was from _Siirtokarjalaisten tie_ series which was scanned and read with [ABBYY Finereader](http://www.abbyy.com/finereader/) and saved into html-page. `books/karelians/chunktextfile.py` then generated the xml from html-file. You can inspect the karelian and farmer modules to have example of the html-chunker and soldiers module to see an example of txt-chunker. Remember that the actual chunking code implementation is irrelevant, as long as result is proper xml!
+
+#### Xml-attributes
+#### `bookseries` - required
+This attribute should go into `<DATA>` tag. Software recognizes the book series based on this string so **every xml-file requires it!** The string of the attribute should be the same as the one in section 2. in this guide in `BOOKSERIES` dict:
+`<DATA bookseries="Suuret maatilat">`
+
+#### `name` - optional
+This attribute should go into `<PERSON>` tag. If specified, the content of the attribute will be used in GUI to list the people. Otherwise beginning of the actual text content is used.
+
+#### `approximated_page` and others - optional
+Rest of the attributes can be specified freely and have no special meaning by default. Usually some metadata is easier to pick from the document during this stage, such as approximated page-number. It is up to you what to extract during this stage.
+
