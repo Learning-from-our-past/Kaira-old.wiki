@@ -116,3 +116,43 @@ Rest of the attributes can be specified freely and have no special meaning by de
 While extractor classes are described more in detail [in their own wiki page](https://github.com/Tumetsu/finnish-matrikel-extractor/wiki/Extractors-documentation), here is a short guide how to add and use them.
 
 1. First the tedious part. Open `extractionPipeline.py` in your module and make sure that the imports to your extractors point to your new module and not into earlier one(where you copied the files). Do the same with other files such as csv importers and extractor classes etc.
+
+2. Now you can write a new extractor class by extending `BaseExtractor` class. You should provide implementation at least for `extract()`, and `_constructReturnDict()` functions. Extractors are simply classes which take text as a input and then run specific regular expressions to find interesting data. For this purpose they may do some other string manipulation. 
+
+ After they are done, they return results in a dictionary with **`ValueWrapper`** wrapped values. Keys of the dict are usually retrieved from `extractionkeys.py` [More specific documentation can be found from Extractor documentation](https://github.com/Tumetsu/Kaira/wiki/Extractors-documentation). 
+
+ However, good and simple starting point is to look into `karelians/extraction/extractors/professionextractor.py` The file defines extractor to get the profession of a person with simple regular expression.
+
+3. After you have written your extractor, it has to be added into extraction pipeline so that it gets run during the analysis. Open `extractionPipeline.py` This class which instantiates each required extractor class, calls their `extract()` function and aggregates the results into dict which is then passed into gui or to be exported in a one form or another. 
+
+ Import your new extractor:
+ ```python
+ from books.karelians.extraction.extractors.professionextractor import ProfessionExtractor
+ ```
+
+ Then instantiate the class and run it and save the results in `process()` function:
+ ```python
+        professionExt = ProfessionExtractor(entry, eLogger, self.xmlDocument)
+        professionExt.dependsOnMatchPositionOf(origFamilyExt)
+        profession = professionExt.extract(text, entry)
+ ```
+ In the end of the function, join all resulting dictionaries in a one final one and return it:
+ ```python
+        d = names.copy()
+        d.update(image)
+        d.update(origFamily)
+        d.update(profession)
+        d.update(omakotitalo)
+        d.update(birthday)
+        d.update(birthdayLocation)
+        d.update(karelianLocations)
+        d.update(finnishLocations)
+        d.update(spouse)
+        d.update(children)
+        return d
+ ```
+
+Now if everything went correctly and your extractor works like it should you should be able to run the code and your brand new extractor's results should be visible in GUI under the label you defined in `extractionkeys.py` and set as a key in dictionary.
+
+### 5. Exporting results into csv
+Even though we now have results in GUI and xml, it would be nice to be able to export the data. Kaira supports json and csv export at the moment. Json-export should work automatically regardless of the data since it just transforms your result dictionary into json-format. However, csv-export is a bit more complex, since the layout of the fields is arbitrary and decided more on basis of human readability rather than just structure of the data.
