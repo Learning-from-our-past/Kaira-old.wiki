@@ -155,4 +155,16 @@ While extractor classes are described more in detail [in their own wiki page](ht
 Now if everything went correctly and your extractor works like it should you should be able to run the code and your brand new extractor's results should be visible in GUI under the label you defined in `extractionkeys.py` and set as a key in dictionary.
 
 ### 5. Exporting results into csv
-Even though we now have results in GUI and xml, it would be nice to be able to export the data. Kaira supports json and csv export at the moment. Json-export should work automatically regardless of the data since it just transforms your result dictionary into json-format. However, csv-export is a bit more complex, since the layout of the fields is arbitrary and decided more on basis of human readability rather than just structure of the data.
+Even though we now have results in GUI and xml, it would be nice to be able to export the data. Kaira supports json and csv export at the moment. Json-export should work automatically regardless of the data since it just transforms your result dictionary into json-format. However, csv-export is a bit more complex, since the layout of the fields is arbitrary and decided more on basis of human readability rather than just structure of the data. This and few other reasons is why the current `RsultCsvBuilder` classes are well, rather messy. I'd suggest you to implement your own if you don't want to figure out the code yourself. That being said, it is important to describe the interface.
+
+#### `openCsv(self, filepath)`
+This is a function which is called by GUI code through `route_gui.py`. It is called before starting the export and should initialize all required variables etc.
+
+#### `writeRow(self, dataDict`
+This function is called by GUI code while supplying a dictionary containing the data of a one person which should be written into a row.
+
+#### `closeCsv(self)`
+This function simply closes the process. Often the actual writing into a file is done here to count the required max length for the file if there is n-columns for some attributes (for example max count of children and there fore the columns of children per row might vary from person to person)
+
+
+
