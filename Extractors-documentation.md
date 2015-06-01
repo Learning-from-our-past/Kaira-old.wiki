@@ -30,3 +30,21 @@ Every standard extractor inherits the basic interface and implementation from `B
 Please note that only `extract()` absolutely requires custom implementation for program to work. That being said, its advisable that you consider the dependencyPositions and proper logging of them.
 
 ## Writing a custom extractor
+Since the interface outside from extractor which you have to implement yourself is relatively simple consisting just from `__init__()` and `extract()` the actual inner workings of the extractor are rather free form. Below are rules you should or have to follow:
+
+* After running a regex on the text, save the final position into `self.finalMatchPosition` : 
+ ```
+ ownerName= regexUtils.safeSearch(self.OWNER_NAME_PATTERN, text, self.OWNER_OPTIONS)
+ self.matchFinalPosition = ownerName.end()
+ ```
+* On return of the `extract()` you should return a dictionary with extracted data wrapped into `ValueWrapper` instances:
+
+```python
+return {KEYS["owner"] : ValueWrapper({ KEYS["ownerFrom"] : self.owner_year,
+                KEYS["firstnames"] : self.first_names,
+                KEYS["surname"] : self.surname,
+                KEYS["gender"] : self.owner_gender,
+                KEYS["ownerBirthData"] : ValueWrapper(self.birthday)
+        })}
+```
+`KEYS` refers to `extractionkeys.py` which just contains key names which are actually used everywhere in program such as in GUI fields. They are separated to different file to enable easy changing of the names without modifying each class separately.
