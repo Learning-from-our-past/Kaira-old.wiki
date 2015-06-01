@@ -40,11 +40,14 @@ Since the interface outside from extractor which you have to implement yourself 
 * On return of the `extract()` you should return a dictionary with extracted data wrapped into `ValueWrapper` instances:
 
 ```python
-return {KEYS["owner"] : ValueWrapper({ KEYS["ownerFrom"] : self.owner_year,
-                KEYS["firstnames"] : self.first_names,
-                KEYS["surname"] : self.surname,
-                KEYS["gender"] : self.owner_gender,
+return {KEYS["owner"] : ValueWrapper({ 
                 KEYS["ownerBirthData"] : ValueWrapper(self.birthday)
         })}
 ```
 `KEYS` refers to `extractionkeys.py` which just contains key names which are actually used everywhere in program such as in GUI fields. They are separated to different file to enable easy changing of the names without modifying each class separately.
+
+Note that you should ValueWrap each value in dict, even when there is "multilevel" structures such as dicts:
+```python
+ValueWrapper({"locationName": ValueWrapper(""), "latitude": ValueWrapper(""), "longitude": ValueWrapper("")})
+```
+
