@@ -167,4 +167,5 @@ This function is called by GUI code while supplying a dictionary containing the 
 This function simply closes the process. Often the actual writing into a file is done here to count the required max length for the file if there is n-columns for some attributes (for example max count of children and there fore the columns of children per row might vary from person to person)
 
 
-
+### Conclusion
+While that seemed a lot it shouldn't be too difficult. I encourage you to check examples from other extractor modules as you go, especially `farmers` and `karelians` packages. You should likely check few of the other valuable classes which can be found from `interface` and `shared` folders.
