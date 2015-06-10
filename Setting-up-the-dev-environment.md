@@ -15,9 +15,9 @@ six==1.9.0
 You also have to install [PyQt5](http://www.riverbankcomputing.co.uk/software/pyqt/download5). On Windows using installer is recommended while on OSX I'd recommend using homebrew (for both Python and PyQt5).
 
 ## MongoDB
-Kaira requires MongoDB for geocoding features. Installable versions of Kaira ship with MongoDB with a database which includes names and coordinates of places in Finland and Russia. You can either install Kaira release and copy paste the mongodb to the same directory as `start.py` or you can download the MongoDB dump file of the database:
+Kaira requires MongoDB for geocoding features. Installable versions of Kaira ship with MongoDB with a database which includes names and coordinates of places in Finland and Russia. You can either install Kaira release and copy paste the mongodb to the same directory as `start.py` or you can download the MongoDB dump file of the database from [Release 1.0](https://github.com/Tumetsu/Kaira/releases/tag/v1.0)
 
-<DOWNLOAD COMING LATER>
+
 
 See MongoDB documentation on usage of [mongodump](http://docs.mongodb.org/manual/reference/program/mongodump/) and http://docs.mongodb.org/manual/reference/program/mongorestore/.
 
