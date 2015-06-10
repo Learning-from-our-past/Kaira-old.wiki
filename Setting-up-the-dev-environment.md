@@ -26,4 +26,4 @@ For freezing the application to runnable exe, you should use `cx_freeze` package
 `python cx_setup.py build` and cx_freeze will create a runnable exe for you.
 
 ## Creating installer
-You can use your favorite installer packagin software or Innosetup script provided in repository. More details later.
+You can use your favorite installer packaging software or Innosetup script provided in repository. At the moment before running the Innosetup script, you probably should edit the paths in the file for your own purposes or move the script into /build/exe.win32-3.4 directory created by cx_freeze.
